@@ -1,0 +1,51 @@
+% A two-chapter blueprint for the sample proof, in the format of leanblueprint.
+
+\chapter{The sequence}
+
+\begin{definition}[The sequence 1/n]\label{seq}\lean{OneOverN.a}\leanok
+For $n \ge 1$ let $a_n = 1/n$.
+\end{definition}
+
+\begin{lemma}[Non-negative terms]\label{nonneg}\lean{OneOverN.a_nonneg}\leanok
+\uses{seq}
+$a_n \ge 0$ for all $n$.
+\end{lemma}
+\begin{proof}\leanok
+A quotient of positive numbers is positive.
+\end{proof}
+
+\begin{lemma}[Decreasing terms]\label{antitone}\lean{OneOverN.a_antitone}\leanok
+\uses{seq}
+If $1 \le m \le n$, then $a_n \le a_m$.
+\end{lemma}
+\begin{proof}\leanok
+Dividing $1$ by a larger positive number gives a smaller result.
+\end{proof}
+
+\chapter{Convergence}
+
+\begin{lemma}[Archimedes]\label{arch}\lean{OneOverN.exists_small}\leanok
+\uses{seq}
+For every $\varepsilon > 0$ there is an $N \ge 1$ with $a_N < \varepsilon$.
+\end{lemma}
+\begin{proof}\leanok
+Since $\mathbb{R}$ is Archimedean, some natural number $N$ exceeds $1/\varepsilon$; then
+$a_N = 1/N < \varepsilon$.
+\end{proof}
+
+\begin{lemma}[The tail]\label{tail}\lean{OneOverN.tail_small}\leanok
+\uses{seq}
+If $N \ge 1$, $a_N < \varepsilon$ and $n \ge N$, then $a_n < \varepsilon$.
+\end{lemma}
+\begin{proof}\uses{antitone}\leanok
+By \Cref{antitone}, $a_n \le a_N < \varepsilon$.
+\end{proof}
+
+\begin{theorem}[1/n tends to 0]\label{main}\lean{OneOverN.tendsto_zero}\leanok
+\uses{seq}
+$a_n \to 0$ as $n \to \infty$.
+\end{theorem}
+\begin{proof}\uses{nonneg, arch, tail}\leanok
+Let $\varepsilon > 0$. Take $N$ from \Cref{arch}. For $n \ge N$, \Cref{tail} gives
+$a_n < \varepsilon$, and $|a_n - 0| = a_n$ by \Cref{nonneg}.
+\end{proof}

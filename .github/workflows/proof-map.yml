@@ -1,0 +1,103 @@
+# Builds a Lean project, makes its proof bundle and publishes it on the repository's GitHub
+# Pages. Other repositories call it (see templates/proof-map.yml); this repository calls it for
+# its sample (sample.yml).
+#
+# It runs on a fresh GitHub machine that is thrown away afterwards. It changes nothing in the
+# calling repository: the bundle goes only to its GitHub Pages site.
+
+name: Proof map (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      description:
+        description: The proof description, relative to the repository (e.g. proof-map.json)
+        type: string
+        required: true
+      project-dir:
+        description: The Lean project's folder, relative to the repository
+        type: string
+        default: .
+      roots:
+        description: The project's top-level modules, comma-separated (e.g. PFR or Lib,New,Main)
+        type: string
+        required: true
+      source-dir:
+        description: The folder of its Lean files, relative to the project (lakefile's srcDir)
+        type: string
+        default: .
+      extractor-ref:
+        description: The version of lean-proof-map-extractor to use (a branch, tag or commit)
+        type: string
+        default: main
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+        with:
+          path: project
+
+      - name: Check out the extractor
+        uses: actions/checkout@v4
+        with:
+          repository: wiese42/lean-proof-map-extractor
+          ref: ${{ inputs.extractor-ref }}
+          path: proof-map-extractor
+
+      - name: Make room on the build machine
+        # Mathlib's build files take several GB. These preinstalled tools on the temporary
+        # machine are not needed.
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - name: Install Lean (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download prebuilt Mathlib files
+        working-directory: project/${{ inputs.project-dir }}
+        # Projects without Mathlib have no cache: then the build compiles everything.
+        run: lake exe cache get || echo "No prebuilt files; the build compiles them."
+
+      - name: Build the project
+        working-directory: project/${{ inputs.project-dir }}
+        run: lake build
+
+      - name: Extract the declarations and their dependencies
+        run: |
+          bash proof-map-extractor/scripts/extract.sh "project/${{ inputs.project-dir }}" \
+            "${{ inputs.roots }}" "$RUNNER_TEMP/decls.json.gz" "${{ inputs.source-dir }}"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Make the bundle
+        run: |
+          pip install --quiet networkx
+          python proof-map-extractor/scripts/make_bundle.py "project/${{ inputs.description }}" \
+            "project/${{ inputs.project-dir }}" "$RUNNER_TEMP/decls.json.gz" "$RUNNER_TEMP/site"
+
+      - name: Upload the bundle for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  publish:
+    needs: bundle
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

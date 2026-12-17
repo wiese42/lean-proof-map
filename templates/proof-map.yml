@@ -1,0 +1,32 @@
+# Lean Proof Map: copy this file into your project as .github/workflows/proof-map.yml and adapt
+# the four lines marked "your project". Then, in the repository's Settings -> Pages, set
+# "Source" to "GitHub Actions".
+#
+# On every push to main (and when started by hand under Actions), it builds the project, makes
+# its proof bundle and publishes it at https://<owner>.github.io/<repository>/. Open the map at
+#   https://lean-proof-map.web.app/?source=https://<owner>.github.io/<repository>/
+
+name: Proof map
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  map:
+    uses: wiese42/lean-proof-map-extractor/.github/workflows/proof-map.yml@main
+    with:
+      description: proof-map.json   # your project: the proof description
+      project-dir: .                # your project: the folder with lakefile and lean-toolchain
+      roots: MyProject              # your project: top-level modules, comma-separated
+      source-dir: .                 # your project: lakefile's srcDir, if any

@@ -1,0 +1,84 @@
+{
+  "id": "pfr",
+  "title": "The Polynomial Freiman–Ruzsa Conjecture",
+  "shortTitle": "PFR",
+  "tagline": "The structure of the Lean proof of the Polynomial Freiman–Ruzsa conjecture",
+  "repo": "https://github.com/teorth/pfr",
+  "sourceDir": ".",
+  "roots": [
+    "PFR"
+  ],
+  "mainTheorems": [
+    "PFR_conjecture",
+    "PFR_conjecture_improv",
+    "torsion_PFR",
+    "weak_PFR_int"
+  ],
+  "blueprint": {
+    "main": "blueprint/src/web.tex",
+    "url": "https://teorth.github.io/pfr/blueprint/"
+  },
+  "license": {
+    "name": "Apache License 2.0",
+    "url": "https://github.com/teorth/pfr/blob/master/LICENSE"
+  },
+  "pages": [
+    {
+      "file": "argument.json",
+      "role": "argument",
+      "title": "1. The argument",
+      "welcome": {
+        "label": "Follow the argument",
+        "text": "The proof in the {parts} chapters of its blueprint, from the main results down to the background chapters."
+      },
+      "help": "the proof in the chapters of its blueprint. Each chapter leads to its items and what they use.",
+      "intro": "The proof as its blueprint lays it out: one node per chapter. An arrow A → B means that an item of A uses an item of B. Click a chapter to see its items; each item shows its statement, its Lean declarations, and how the blueprint compares with the Lean code."
+    },
+    {
+      "file": "mainline.json",
+      "role": "mainline",
+      "title": "2. The main line",
+      "welcome": {
+        "label": "Follow the main line",
+        "text": "The theorems that every chain of dependencies from the main results passes through."
+      },
+      "help": "the theorems that every chain of dependencies from the main results passes through."
+    },
+    {
+      "file": "declarations.json.gz",
+      "role": "declarations",
+      "title": "3. All results and definitions",
+      "welcome": {
+        "label": "Browse all results",
+        "text": "Every theorem and definition of the project, with what it uses."
+      },
+      "help": "every theorem and definition of the project, with what it uses."
+    },
+    {
+      "file": "modules.json",
+      "role": "files",
+      "title": "Files and imports",
+      "menuGroup": "For Lean users: files",
+      "start": "PFR.Main",
+      "help": "the project's files and which file imports which."
+    }
+  ],
+  "moduleRoots": {
+    "PFR": {
+      "role": "project",
+      "label": "PFR (the project)"
+    },
+    "Mathlib": {
+      "role": "dependency",
+      "label": "Mathlib"
+    },
+    "AddCombi": {
+      "role": "dependency",
+      "label": "AddCombi (additive combinatorics library)"
+    }
+  },
+  "texts": {
+    "about": "The Lean formalization of the proof of the Polynomial Freiman–Ruzsa conjecture by Gowers, Green, Manners and Tao (2023), and of later results built on it.",
+    "credits": "a formalization project led by Terence Tao, with many contributors"
+  }
+}

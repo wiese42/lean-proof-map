@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "Files and imports",
+  "leanVersion": "4.37.0-rc2",
+  "roots": [
+   "OneOverN"
+  ],
+  "start": "OneOverN.Main",
+  "intro": "Files and imports: how the code is organized, not how the argument runs. An import says that a file uses something from another, not what.",
+  "source": "74d28f5 2026-12-17",
+  "generatedAt": "2026-12-17T16:24:40Z"
+ },
+ "nodes": [
+  {
+   "id": "OneOverN",
+   "kind": "module",
+   "module": "OneOverN",
+   "namespace": "",
+   "title": "",
+   "path": "./OneOverN.lean",
+   "lines": 1,
+   "declarations": 0
+  },
+  {
+   "id": "OneOverN.Archimedes",
+   "kind": "module",
+   "module": "OneOverN.Archimedes",
+   "namespace": "OneOverN",
+   "title": "Archimedes",
+   "path": "./OneOverN/Archimedes.lean",
+   "lines": 17,
+   "declarations": 1,
+   "doc": "# Archimedes\n\nThe terms of the sequence get as small as we like."
+  },
+  {
+   "id": "OneOverN.Main",
+   "kind": "module",
+   "module": "OneOverN.Main",
+   "namespace": "OneOverN",
+   "title": "1/n tends to 0",
+   "path": "./OneOverN/Main.lean",
+   "lines": 17,
+   "declarations": 1,
+   "doc": "# 1/n tends to 0\n\nThe main theorem, from the three lemmas before it."
+  },
+  {
+   "id": "OneOverN.Sequence",
+   "kind": "module",
+   "module": "OneOverN.Sequence",
+   "namespace": "OneOverN",
+   "title": "The sequence 1/n",
+   "path": "./OneOverN/Sequence.lean",
+   "lines": 19,
+   "declarations": 3,
+   "doc": "# The sequence 1/n\n\nThe sequence $a_n = 1/n$ and two simple facts about it."
+  },
+  {
+   "id": "OneOverN.Tail",
+   "kind": "module",
+   "module": "OneOverN.Tail",
+   "namespace": "OneOverN",
+   "title": "The tail of the sequence",
+   "path": "./OneOverN/Tail.lean",
+   "lines": 10,
+   "declarations": 1,
+   "doc": "# The tail of the sequence\n\nOnce a term is small, all later terms are small too."
+  },
+  {
+   "id": "Mathlib.Analysis",
+   "kind": "module",
+   "module": "Mathlib.Analysis",
+   "namespace": "Mathlib",
+   "title": "1 module(s) of Mathlib.Analysis",
+   "doc": "# Mathlib.Analysis\n\nExternal package modules imported by the project, grouped by prefix:\n\n* `Mathlib.Analysis.SpecificLimits.Basic`"
+  }
+ ],
+ "edges": [
+  {
+   "source": "OneOverN",
+   "target": "OneOverN.Main",
+   "type": "import"
+  },
+  {
+   "source": "OneOverN.Archimedes",
+   "target": "OneOverN.Sequence",
+   "type": "import"
+  },
+  {
+   "source": "OneOverN.Main",
+   "target": "OneOverN.Archimedes",
+   "type": "import"
+  },
+  {
+   "source": "OneOverN.Main",
+   "target": "OneOverN.Tail",
+   "type": "import"
+  },
+  {
+   "source": "OneOverN.Sequence",
+   "target": "Mathlib.Analysis",
+   "type": "import"
+  },
+  {
+   "source": "OneOverN.Tail",
+   "target": "OneOverN.Sequence",
+   "type": "import"
+  }
+ ]
+}

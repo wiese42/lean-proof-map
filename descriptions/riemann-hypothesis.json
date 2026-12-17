@@ -1,0 +1,533 @@
+{
+  "id": "riemann-hypothesis",
+  "title": "The Riemann Hypothesis",
+  "shortTitle": "RH",
+  "tagline": "The structure of the Lean proof of the Riemann Hypothesis",
+  "repo": "https://github.com/leanprover-community/riemann-hypothesis",
+  "sourceDir": "src",
+  "roots": [
+    "Main",
+    "Statements",
+    "New",
+    "Lib"
+  ],
+  "mainTheorems": [
+    "riemannHypothesis",
+    "riemannZeta_eq_zero_re",
+    "LFunction_ne_zero_of_half_lt_re",
+    "LFunction_eq_zero_re",
+    "LFunction_eq_zero_re_of_isPrimitive"
+  ],
+  "license": {
+    "name": "Apache License 2.0",
+    "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/main/LICENSE",
+    "noticeUrl": "https://github.com/leanprover-community/riemann-hypothesis/blob/main/NOTICE",
+    "notice": "GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)\nCopyright 2026 Anthropic, PBC\nThis product is licensed under the Apache License, Version 2.0.\nThis product is a rewriting of Levent Alpöge's Lean proof. src/Statements.lean and the names and types of the five theorems in src/Main.lean are taken from that proof unchanged.\nSome declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes (copyright the Mathlib authors, Apache License, Version 2.0)."
+  },
+  "pages": [
+    {
+      "file": "argument.json",
+      "role": "argument",
+      "title": "1. The argument",
+      "welcome": {
+        "label": "Follow the argument",
+        "text": "The proof in {parts} parts, from the main theorems down to the background theories. A reading path (▶) walks through it."
+      },
+      "help": "the proof in its parts, from the main theorems down to the background theories. Each part leads to its key results.",
+      "intro": "The proof in its parts: the main theorems at the top, the steps of the argument below them, and the background theories (Lib) at the bottom. An arrow A → B means that A uses results of B. Click a part to read what it proves; its links lead to its key results and its files. The reading path (▶) walks through the argument."
+    },
+    {
+      "file": "mainline.json",
+      "role": "mainline",
+      "title": "2. The main line",
+      "welcome": {
+        "label": "See the main line",
+        "text": "The theorems that the whole proof passes through, from the main theorems down."
+      },
+      "help": "the theorems that the whole proof passes through."
+    },
+    {
+      "file": "declarations.json.gz",
+      "role": "declarations",
+      "title": "3. All results and definitions",
+      "welcome": {
+        "label": "Look up a result",
+        "text": "Any of the {declarations} results and definitions: what it says, what it uses, what uses it."
+      },
+      "help": "start anywhere and follow what a result uses, or what uses it."
+    },
+    {
+      "file": "modules.json",
+      "role": "files",
+      "title": "Files and imports",
+      "menuGroup": "For Lean users: files",
+      "intro": "Files and imports: how the code is organized, not how the argument runs. An import says that a file uses something from another, not what. For the argument, start with page 1, “The argument”.",
+      "start": "Main"
+    }
+  ],
+  "aliases": {
+    "rh-argument.json": "argument.json",
+    "rh-mainline.json": "mainline.json",
+    "rh-declarations.json.gz": "declarations.json.gz",
+    "rh-modules.json": "modules.json"
+  },
+  "moduleRoots": {
+    "Main": {
+      "role": "main",
+      "label": "Main, Statements (the theorems)"
+    },
+    "Statements": {
+      "role": "main"
+    },
+    "New": {
+      "role": "project",
+      "label": "New (the new argument)"
+    },
+    "Lib": {
+      "role": "library",
+      "label": "Lib (background results)"
+    },
+    "Mathlib": {
+      "role": "dependency",
+      "label": "Mathlib"
+    },
+    "TauCeti": {
+      "role": "dependency",
+      "label": "TauCeti"
+    }
+  },
+  "groupLabels": {
+    "theory": "background theory in Lib (group of files)"
+  },
+  "texts": {
+    "about": "The Lean formalization of the 2026 proofs of the Riemann Hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions.",
+    "trust": "Not because of this map. The formalization states its five main theorems in Mathlib's terms, and a separate check confirms that exactly these are proved, with no axioms beyond `propext`, `Quot.sound` and `Classical.choice`, and that Lean's kernel and an independent checker accept the proof.",
+    "trustDetails": "The map is not the reason to believe the result. The guarantee comes from Lean and from the checks the formalization runs:\n\n- [`src/Statements.lean`](https://github.com/leanprover-community/riemann-hypothesis/blob/main/src/Statements.lean) states the five main theorems, importing only Mathlib. `riemannHypothesis` proves Mathlib's own statement `RiemannHypothesis`.\n- `Challenge.lean` imports only those statements and declares the same five theorems with `sorry`. A *comparator* checks that `Main.lean` proves exactly these statements, that it uses no axioms other than `propext`, `Quot.sound` and `Classical.choice`, and that both Lean's kernel and the independent checker nanoda accept the proof.\n- As the project's reading guide puts it: to trust the result, read `Statements.lean`, the five statements of `Main.lean` and the list of axioms that `#print axioms` gives. Everything else on this map is the proof.\n\nSee the project's [README](https://github.com/leanprover-community/riemann-hypothesis#readme) and [reading guide](https://github.com/leanprover-community/riemann-hypothesis/blob/main/GUIDE.md).",
+    "parts": "The page *The argument* groups the declarations into {parts} parts, following the project's own guides (`INDEX.md`, `GUIDE.md`, `CONTENTS.md`):\n\n- the files that hold the key theorems of the last step of the proof, one part each;\n- the topics of the argument, each a group of files of `New/` as listed in `CONTENTS.md`;\n- the background theories, one part per folder of `Lib/`.\n\nAn arrow between two parts **X → Y** means that some declaration of X uses a declaration of Y, directly or through declarations that belong to no part. It is solid if a statement in X mentions something from Y, and dashed if only proofs do. Where two parts use each other both ways, only the direction with more uses is drawn, so that the map has no cycles. The labels of the parts are taken from the project's guides.",
+    "credits": "copyright 2026 Anthropic, PBC; a rewriting of Levent Alpöge's Lean proof"
+  },
+  "parts": [
+    {
+      "id": "Main",
+      "label": "The Riemann Hypothesis (and GRH)",
+      "group": "main",
+      "files": [
+        "Main"
+      ]
+    },
+    {
+      "id": "New.Main",
+      "label": "From the half-plane to the critical line",
+      "group": "main",
+      "files": [
+        "New.Main"
+      ],
+      "doc": "# From non-vanishing in Re s > 1/2 to zeros on the critical line\n\n* **The passage from the half-plane to the critical line by the functional equation**\n\n## From the file\n\nIn the open critical strip the functional equation sends a zero at `s` for `χ` to a zero at `1 - s`\nfor `χ⁻¹`. Complex conjugation gives a zero at `1 - conj s` for `χ` itself.\nThus the half-plane bound `DirichletLNonvanishingRightOfHalf`\nrules out zeros to the left of the critical line as well.\n\n* `New.zeros_on_line`: the zeros of `L(s, χ)` in `0 < re s < 1` have `re s = 1 / 2`.\n* `New.zeta_zeros_on_line`: the character modulo `1` supplies the half-plane bound for `ζ`, so its\n  nontrivial zeros lie on the critical line.\n\n## Relation to the literature\n\nKnown result: the passage from the half-plane to the critical line by the functional equation. The\nnon-vanishing itself is `New.grh`."
+    },
+    {
+      "id": "New.Reduction.OneSidedBound",
+      "label": "GRH in half-plane form, from a one-sided bound",
+      "group": "last",
+      "files": [
+        "New.Reduction.OneSidedBound"
+      ],
+      "doc": "# The one-sided bound, and the theorem in half-plane form\n\n* **For each ε > 0 the prime remainder is at most (128 φ(q₀) + 32) x^(−1/2 + ε) for all sufficiently large x.** — `eventually_primeRemainder_le_mul_rpow`\n* **No Dirichlet L-function vanishes in re s > 1/2 (s ≠ 1 for a principal character).** — `grh`\n\n## From the file\n\nFor `0 < δ < 1/100` and all sufficiently large integers `x`, the admissible data give\n`x ^ (δ / 6) - 1 ≤ log x₁`, `log b ≤ x ^ δ + 1` and `√x ≤ m`. The term `log⁶ b / m` in the\nmain inequality gives the exponent `-1/2 + 6 δ`. At the second cutoff `x₁`, the prime number\ntheorem bounds both remainders by any inverse power of `log x₁`. Together these estimates give\n`R_{q₀}(x) ≤ (64 φ(q₀) + 3) x ^ (-1/2 + 6 δ)`.\n\nGiven `ε > 0`, choose `0 < δ < 1/100` with `6 δ ≤ ε`.\nFor real `y ≥ 2`, compare `R_{q₀}(y)` with `R_{q₀}(⌊y⌋)`, allowing an error of `26 / y`\nand a factor of two in the bound for the power of the floor. This gives\n`R_{q₀}(y) ≤ (128 φ(q₀) + 32) y ^ (-1/2 + ε)` for all large real `y`. The one-sided criterion\nthen gives non-vanishing of Dirichlet `L`-functions in `re s > 1/2`, with the pole of the\nprincipal character at `s = 1` excluded.\n\nNotions from other files:\n* `Parameters`: a multiple `q₀ = P.q₀` of `18480` and a prime `d = P.d ≡ q₀ / 2 - 1` modulo `q₀`.\n* `primeRemainder d q x`: the remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`.\n  Here `λ(n) = Λ(n) (1 - chiK d n)` for `n ≡ 1` modulo `q` and `0` otherwise, with `chiK d` the\n  Legendre symbol modulo `d`; for odd `d` prime to `q`, `c_q` is the constant with `R_q(x) → 0`.\n* `Data P`: admissible data, among them the scales `x`, `x₁`, `b`, `a = x b`, the number of lifts\n  `m` and two finite sets of places of a number field, `Φ_a = D.aPlaces` and `Φ_b = D.bPlaces`."
+    },
+    {
+      "id": "New.Reduction.Zeros.Criterion",
+      "label": "One-sided criterion for a zero-free half-plane",
+      "group": "last",
+      "files": [
+        "New.Reduction.Zeros.Criterion"
+      ],
+      "doc": "# The one-sided criterion for a zero-free half-plane\n\n* **A one-sided bound for each prime d in the prescribed class, with a constant allowed to depend on d, gives a zero-free half-plane.** — `LFunction_ne_zero_of_primeRemainder_le`\n* **The one-sided criterion for a zero-free half-plane**\n  Sources: M. Suzuki, On variants of Chebyshev's conjecture, arXiv 2411.07436, 2024; Montgomery–Vaughan, Multiplicative Number Theory I, §15.1–15.2, 2007; Landau, Über einen Satz von Tschebyschef, 1905\n\n## From the file\n\n`New.LFunction_ne_zero_of_primeRemainder_le`: an eventual upper bound `R_q(x) ≤ A * x ^ (β - 1)` for\nthe remainder of a sum over prime powers `≡ 1` mod `q` with weights depending on a prime `d`, for\nall `d` of a suitable class, excludes zeros `s ≠ 1` of the `L(s, ψ)`, `ψ` mod `q`, in `re s > β`.\n\nFor a fixed odd prime, `New.sum_entireL_orders_eq_twisted_of_primeRemainder_le` first\ncompares the twisted and untwisted zero multiplicities in the half-plane.\n\nNotions from other files:\n* `primeRemainder d q x`: the remainder `R_q(x) = ∑_{n ≤ x} λ(n) (1/n - 1/x) - log x / φ(q) - c_q`,\n  where `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q` and `0` otherwise, and `c_q` is a constant.\n* `entireL ψ`: the entire function `L(s, ψ)`, times `s - 1` if `ψ` is principal.\n* `ψ.legendreTwist d`: the product of `ψ` and the Legendre symbol `(·/d)`.\n* `IsPolar E r`: the transform `∫₀^∞ E(v) e^{(1-s)v} dv` continues meromorphically, with at most\n  simple poles in `re s > 0` and residues `r`.\n\n## Relation to the literature\n\nThe hypotheses concern only the remainders, for all primes `d` of the class, and not the real zeros\nof the `L(s, ψ)`. In the literature: a one-sided bound for a weighted sum over primes `≡ 1` modulo\n`q` gives a zero-free half-plane if there are no real zeros. Related work: M. Suzuki, On variants of\nChebyshev's conjecture, arXiv 2411.07436, 2024; Montgomery–Vaughan, Multiplicative Number Theory I,\n§15.1–15.2, 2007; Landau, Über einen Satz von Tschebyschef, 1905."
+    },
+    {
+      "id": "New.Reduction.Zeros.PrimeNumberTheorem",
+      "label": "Prime number theorem for the remainders",
+      "group": "last",
+      "files": [
+        "New.Reduction.Zeros.PrimeNumberTheorem"
+      ],
+      "doc": "# The prime number theorem for the remainders `R_q`\n\n* **The prime number theorem for the remainder of the prime sum, used at the second cut-off.** — `eventually_abs_primeRemainder_exp_le_inv_pow`\n* **Prime number theorem in arithmetic progressions with an error term that saves every power of the logarithm**\n  Sources: Montgomery and Vaughan, Multiplicative Number Theory I, 2007, Cor. 11.19. Form here: the modulus is fixed, and the count is the smoothed sum `∑_{n ≤ y} λ(n) (1/n - 1/y)` over the prime powers `n ≡ 1` mod `q`; for `d ≡ 3` mod `4` the primes that split in `ℚ(√-d)` have weight zero\n\n## From the file\n\nLet `d` be a prime and `q ≥ 1`. The remainder `R_q(y)` is an integral of the error `𝓔_q(t)` in the\nweighted count (`primeRemainder_eq_integral_countError_sub`), so it varies slowly. For odd `d` prime\nto `q` its absolute value is at most `(log y) ^ (-B)` for all large `y`, for every natural number\n`B`; so it tends to `0`, which characterises the constant `c_q` in its definition.\n\nNotions from other files:\n* `lambdaKResidueClass d q n` is `λ(n) = Λ(n) (1 - (n/d))` for `n ≡ 1` mod `q`, and `0` for other\n  `n`.\n* `entireL ψ` is `L(s, ψ)`, multiplied by `s - 1` if `ψ` is principal; `ψ.legendreTwist d` is the\n  product of `ψ` and the Legendre symbol `(·/d)`.\n* `logDerivMean d q` is the function `G_q` that continues `∑ λ(n) n ^ (-s) - s / (φ(q) (s - 1))`\n  when `d` is odd and prime to `q`.\n* `primeRemainder d q y` is `R_q(y) = ∑_{n ≤ y} λ(n) (1/n - 1/y) - log y / φ(q) - c_q` with\n  `c_q = re G_q(1)`.\n\n## Relation to the literature\n\nKnown result: Prime number theorem in arithmetic progressions with an error term that saves every\npower of the logarithm. It is a case of the Siegel–Walfisz theorem. Source: Montgomery and Vaughan,\nMultiplicative Number Theory I, 2007, Cor. 11.19. Form here: the modulus is fixed, and the count is\nthe smoothed sum `∑_{n ≤ y} λ(n) (1/n - 1/y)` over the prime powers `n ≡ 1` mod `q`; for `d ≡ 3` mod\n`4` the primes that split in `ℚ(√-d)` have weight zero."
+    },
+    {
+      "id": "New.Reduction.MainInequality",
+      "label": "The main inequality",
+      "group": "last",
+      "files": [
+        "New.Reduction.MainInequality"
+      ],
+      "doc": "# The main inequality\n\n* **The main inequality: the main amount cancels and the remainder is bounded above.** — `star_inequality`\n\n## From the file\n\nOne covolume, corrected by an index, is bounded from both sides. Write `dim` for the dimension of\nthe target (`targetDim`), `mainAmount` for the main amount and `rem` for the total remainder\n(`totalRemainder`), weighted sums over primes less their expected values. Theorems A and B give a\nfamily of `n ≤ dim` target forms, a bound `V` for the logarithm of the squared covolume of its lifts\n(`TwistedLattice.CovolumeLe`) and a bound `δ` for its index (`TwistedLattice.IndexLe`). Up to\nerrors,\n\n    mainAmount ≤ (V + 2 δ) / dim ≤ mainAmount - (n / dim) m rem,\n\nwhere the lower bound is Theorem C. The main amount cancels.\n\nNotions from other files:\n\n* `Data P`: the data for the parameters `P` (a modulus `q₀` and a prime `d`). They bundle\n  scales `x`, `x₁`, `b` in prescribed ranges (`D.logB = log b`), the number `D.m` of lifts, a set\n  of places of the CM field `D.E`, the `b`-places, which carry the weight `b`, and primes for the\n  levels. `D.a = x b`, and `D.f` is the number of infinite places of `D.E`.\n* `D.normalizedPoincare g`: the translate `g 𝔭` by `g : D.chosenGL` of a fixed linear map `𝔭` from\n  the source `D.ramifiedSourceForms` to the target `D.targetForms`.\n* `D.integralRamified`: the source forms that are integral at every `ι : PrimePadicIso`.\n* `D.errorUnit`: the unit of loss `f a log³ b`.\n\n## The inputs\n\n* Theorem A: (a) `span_short_integralRamified_eq_top` (size) and (b) `indexLe_normalizedPoincare`\n  (index), both in `New.Reduction.ShortAndEnough`.\n* Theorem B: `enough_forms` in `New.Reduction.ShortAndEnough`.\n* Theorem C: `integral_forms_long` in `New.Determinant.Twist.LongForms`, from a twist for each prime\n  (`TwistedLattice.covolume_add_index_nonneg`) and the height of `Z(1) / Z(ξ_ι)`\n  (`heightLe_chainDeterminant_one_div`).\n* Hadamard's bound for the covolume: `TwistedLattice.covolumeLe_of_normSqAt_le`.\n* The sign of the main amount: `mainAmount_nonneg`.\n\n## What cancels, and where\n\n* The main amount, between the upper and the lower bound: the comparison step of\n  `star_inequality`.\n* The gains `∑ gain_l log l` in the size of the chain, against `log c_B`:\n  `span_short_integralRamified_eq_top`.\n* The constant `c₁ = (logDerivMean d 1 1).re`, between the period and the expected value\n  `a (log (a / κ̄) + c₁)` of the prime sums:\n  `TauCeti.OneSidedBound.jetSize_sub_mainPrimeSum_le`, used in the level estimate below.\n* The excesses `a log (κ̄ M rd_E / 2π)` of the `m` lifts, against `a log N`, up to `O(a log b)`.\n  Here `κ̄` is the geometric mean of the weights `κ` over the `f` places and `rd_E` is the root\n  discriminant of `E`:\n  `mul_jetSize_sub_mainPrimeSum_sub_le`.\n* The main terms `log x`, `log x₁` and `c₁` of the prime sums, against their expected value:\n  `totalRemainder_eq`.\n* A constant that depends on `q₀`, between the two cut-offs: `sum_aPlaces_primeSum`.\n\n## The errors per dimension\n\n| source   | where             | amount                              |\n|----------|-------------------|-------------------------------------|\n| size     | Theorem A (a)     | `f a log⁴ b`                        |\n| index    | Theorems A (b), B | `20 log (1 + 2 b²) · f a log³ b`    |\n| covolume | Theorem C         | `3 f a log⁴ b`                      |\n\nThe table includes both index charges. The chosen forms cover at least seven eighths of the\ntarget dimension. The three charges then give `m rem ≤ 56 f a log⁴ b`, and the admissible scale\nhas `56 ≤ log b` by `New.Reduction.Data.Sizes`.\n\n## Relation to the literature\n\nEarlier bounds for sums over primes by size against divisibility: Pritsker, The Gelfond–Schnirelman\nmethod in prime number theory, 2005; Granville–Stark, ABC implies no Siegel zeros for L-functions of\ncharacters with negative discriminant, 2000; Bombieri, Counting points on curves over finite fields,\nSém. Bourbaki 430, 1973; van Frankenhuijsen, The Riemann hypothesis for function fields over a\nfinite field, 2008."
+    },
+    {
+      "id": "New.Reduction.ShortAndEnough",
+      "label": "Theorems A and B: short forms, enough forms",
+      "group": "last",
+      "files": [
+        "New.Reduction.ShortAndEnough"
+      ],
+      "doc": "# Theorem A (short forms) and Theorem B (enough forms)\n\n* **Theorem A: a multiple of the projected Poincaré series has short lifts and small index.** — `D.span_short_integralRamified_eq_top`, `D.indexLe_normalizedPoincare`\n* **Theorem B: few translates span almost all of the target forms.** — `D.enough_forms`\n\n## From the file\n\nThe source is the space `ramifiedSourceForms` of ramified source forms. It lies in the space\n`SourceForm` of all source forms, whose dimension is written `D_X`. The target is the space\n`targetForms`, whose dimension `D.targetDim` is written `d_T`. We define the translates `s 𝔭` of the\nmap `𝔭` from the source to the target and prove Theorems A and B: the source is spanned by integral\nforms `φ` whose images `s 𝔭 φ` have short lifts `Θ₁ s 𝔭 φ`, these images have small index, and the\nimages of few translates span almost all of the target.\n\nFor A, `New.UpperBound.Seesaw.SeesawIdentity` identifies the lift of a Poincaré image with the\ncomposite lift on the source; `New.UpperBound.Divisibility.LocalDivisibility` and\n`New.UpperBound.Size.ArchimedeanSize` supply its finite and infinite place bounds. The rational\nfactor `invGainFactor` trades divisibility for archimedean size. For B, the near-isometry and\nsecond moment in `New.Spanning.SecondMoment.SpanningTheorem` give the translates; here we pass\nfrom all source forms to ramified source forms.\n\nNotions from other files:\n* `D.poincare` is the Poincaré map `𝒫` from source forms to the forms on `Y₀`, without the factor\n  `poincareScale`, which the number `c_ss` (`D.seesawConst`, entering as its inverse in\n  `D.scaledInclusion`) absorbs. `D.chosenGL` is the finite group `Ḡ` acting on the forms on `Y₀`,\n  with the central projection `e₀` to the good part.\n* `D.Θ ϑ` is the chain of lifts `Θ_ϑ` of target forms for the twist `ϑ`.\n* `D.targetLattice` records which target forms are integral at each `ι`, and its `IndexLe y δ` says\n  that at every `ι ∣ l` the family `y` becomes integral with loss `δ_l`, where `∑ δ_l log l ≤ δ`.\n* `D.gain l` is the divisibility asked of the chain at `l`; `D.errorUnit` is `f a log³ b`, with\n  `D.logB` standing for `log b`."
+    },
+    {
+      "id": "New.Determinant.Twist.LongForms",
+      "label": "Theorem C: integral forms are long",
+      "group": "last",
+      "files": [
+        "New.Determinant.Twist.LongForms"
+      ],
+      "doc": "# Theorem C: integral forms are long\n\n* **Theorem C, the lower bound: covolume and twice the index together are at least about the main amount.** — `D.integral_forms_long`\n\n## From the file\n\nThe main result `New.Data.integral_forms_long` bounds from below the covolume plus twice the index\nof a family of target forms that spans almost all of the target. The target forms are a twisted\nlattice, and the bound follows from `New.TwistedLattice.covolume_add_index_nonneg` with four inputs:\nauxiliary forms that complete a family to a basis, a family of twists `ξ_ι`, the injectivity of the\nlifts `Θ_ξ`, and the height of `Z(1) / Z(ξ_ι)`.\n\n`New.Congruences.FitTwistsExist` supplies regular twists, `New.OneLift.LiftVolumeHeight` bounds\nthe single-lift ratios, and `New.Determinant.Chain.NormOfChain` factors the long-chain ratio.\nThe auxiliary forms pay only for the missing dimensions; the resulting completion cost is\nkept explicit in `integral_forms_long_with_completion_cost` before being absorbed in Theorem C.\n\nIn comments, `d` is the dimension `D.targetDim` of the target `D.targetForms`, the space of good\nforms on `Y₀ = D.spaceY 0`. The letters `x, x₁, b, a, m, k, t, f` are the numbers `D.x`, `D.x₁`, …\nof the data `D`; inequalities between them come from `New.Data.le_of_hasLogBound`.\n\nNotions from other files:\n* `D.targetLattice`: the target forms as a twisted lattice, with the lifts `Θ_ξ = D.Θ ξ` indexed by\n  the `m`-fold twists `ξ`; the modulus `Q(ξ)` has norm `ξ.normQ`.\n* `D.chainDeterminant ξ` is `Z(ξ) = det (Θ_ξ* Θ_ξ)`, and `D.liftDeterminant ξ j` is `Z_j(ξ ^ j)`,\n  the same determinant for the `j`-th single lift.\n* `HeightLe y c`: the family `y` of complex numbers, one for each pair `ι` of a prime `l` and an\n  isomorphism `ℂ ≃ ℚ̄_l` (`PrimePadicIso`), has height at most `c`. Both are Tau Ceti's.\n* `D.HasSmallRatios θ`: the `m`-fold twists `ξ_ι = θ ι` have `Nm Q(ξ_ι)` prime to the prime of `ι`\n  and inverse ratios of Hecke values of height at most `x₁`."
+    },
+    {
+      "id": "New.Reduction.Lattices.TwistedLattice",
+      "label": "Product formula for twisted lattices",
+      "group": "last",
+      "files": [
+        "New.Reduction.Lattices.TwistedLattice"
+      ],
+      "doc": "# Twisted lattices\n\n* **A twist for each prime: the product formula for a Gram determinant, with sizes read untwisted and valuations twisted.** — `TwistedLattice.covolume_add_index_nonneg`\n* **Twisted lattices**\n  Sources: Bost, Algebraic leaves of algebraic foliations over number fields, 2001; Laurent, Linear forms in two logarithms and interpolation determinants, 1994\n\n## From the file\n\nA twisted lattice on a complex vector space `V` is a family of linear maps `Θ_ξ` from `V` to inner\nproduct spaces, one for each twist `ξ`, with a module of integral vectors at every `ι ∣ l` in each\nof these spaces, and coordinates on the space for the trivial twist in which the inner product\nhas a rational matrix. A twist is a member of an index type `T`, the trivial twist is `1`, and for\neach prime `l` some twists are called allowed at `l` (`IsAllowed`). A vector of `V` is integral at\n`ι ∣ l` if its images for all twists allowed at `l` are (`integralVectors`), while the covolume\nrefers to the trivial twist alone. An inner product on `V` and its finite dimension are assumed only\nfrom the definition of the number `Z(ξ)` on.\n\n* `New.TwistedLattice.IndexLe`, `New.TwistedLattice.CovolumeLe`, `New.TwistedLattice.volume`: index\n  and covolume of a family in `V`, and the number `Z(ξ) = det (Θ_ξ* Θ_ξ)`.\n* `New.TwistedLattice.CovolumeLe.norm_map_det_gram_le`, `New.TwistedLattice.CovolumeLe.sumElim`,\n  `New.TwistedLattice.norm_pow_mul_det_gram_le`: scaled Gram determinants, adjoining\n  vectors, and valuations of Gram determinants.\n* `New.TwistedLattice.heightLe_volume_div`: height of the forward ratio `Z(ξ_ι) / Z(1)` from the\n  covolume of a completed basis and its denominator bounds.\n* `New.TwistedLattice.covolume_add_index_nonneg`: given an allowed twist `ξ_ι` for each `ι`, a\n  lower bound for the covolume of a family in terms of its index, the height of `Z(1) / Z(ξ_ι)`,\n  and the sizes and denominators of vectors that complete the family to a basis.\n\nNotions from other files:\n* `TauCeti.PrimePadicIso`: pairs `ι` of a prime `l = ι.prime` and an isomorphism `ι.iso : ℂ ≃ ℚ̄_l`,\n  written `ι ∣ l`. A number `x` is integral at `ι` if `‖ι.iso x‖ ≤ 1`.\n* `TauCeti.PrimePadicIso.HeightLe y c`: the family `y`, with one complex number for each `ι`, has\n  height at most `c`: for some `H ≠ 0`, bounds for all `log |σ H|` and for `log ‖ι (H y_ι)‖` at\n  each prime add up to at most `c`.\n* `Matrix.CovolumeLE`: Tau Ceti’s covolume bound for a family in rational coordinates.\n\n## Relation to the literature\n\nSize-versus-divisibility bounds for a determinant are known in the literature. Related work: Bost,\nAlgebraic leaves of algebraic foliations over number fields, Publ. Math. IHÉS 93 (2001) 161–221,\n§4.1.4, Proposition 4.5 (p. 199, proof to p. 200); there the Arakelov degree of a hermitian vector\nbundle `E` over `Spec 𝒪_K` is bounded by `rk E` times the sum of the maximal slope of `F` and the\nheight of an injective map `E → F`, one map for all places rather than a twist for each prime;\nLaurent, Linear forms in two logarithms and interpolation determinants, Acta Arith. 66 (1994)\n181–199, §5, Lemma 5 (p. 189, proof to p. 191); there the bound is for a non-zero minor of an\ninterpolation matrix, by Liouville's inequality, not for the covolume of a lattice as in\n`New.TwistedLattice.covolume_add_index_nonneg`."
+    },
+    {
+      "id": "Lib.Adelic",
+      "label": "Lib.Adelic (background)",
+      "name": "Lib.Adelic",
+      "group": "theory",
+      "files": [
+        "Lib.Adelic",
+        "Lib.Adelic.*"
+      ]
+    },
+    {
+      "id": "Lib.Analytic",
+      "label": "Lib.Analytic (background)",
+      "name": "Lib.Analytic",
+      "group": "theory",
+      "files": [
+        "Lib.Analytic",
+        "Lib.Analytic.*"
+      ]
+    },
+    {
+      "id": "Lib.Base",
+      "label": "Lib.Base (background)",
+      "name": "Lib.Base",
+      "group": "theory",
+      "files": [
+        "Lib.Base",
+        "Lib.Base.*"
+      ]
+    },
+    {
+      "id": "Lib.CM",
+      "label": "Lib.CM (background)",
+      "name": "Lib.CM",
+      "group": "theory",
+      "files": [
+        "Lib.CM",
+        "Lib.CM.*"
+      ]
+    },
+    {
+      "id": "Lib.ClassField",
+      "label": "Lib.ClassField (background)",
+      "name": "Lib.ClassField",
+      "group": "theory",
+      "files": [
+        "Lib.ClassField",
+        "Lib.ClassField.*"
+      ]
+    },
+    {
+      "id": "Lib.Cohomology",
+      "label": "Lib.Cohomology (background)",
+      "name": "Lib.Cohomology",
+      "group": "theory",
+      "files": [
+        "Lib.Cohomology",
+        "Lib.Cohomology.*"
+      ]
+    },
+    {
+      "id": "Lib.Cyclotomic",
+      "label": "Lib.Cyclotomic (background)",
+      "name": "Lib.Cyclotomic",
+      "group": "theory",
+      "files": [
+        "Lib.Cyclotomic",
+        "Lib.Cyclotomic.*"
+      ]
+    },
+    {
+      "id": "Lib.DiscreteSeries",
+      "label": "Lib.DiscreteSeries (background)",
+      "name": "Lib.DiscreteSeries",
+      "group": "theory",
+      "files": [
+        "Lib.DiscreteSeries",
+        "Lib.DiscreteSeries.*"
+      ]
+    },
+    {
+      "id": "Lib.GLn",
+      "label": "Lib.GLn (background)",
+      "name": "Lib.GLn",
+      "group": "theory",
+      "files": [
+        "Lib.GLn",
+        "Lib.GLn.*"
+      ]
+    },
+    {
+      "id": "Lib.GaloisRep",
+      "label": "Lib.GaloisRep (background)",
+      "name": "Lib.GaloisRep",
+      "group": "theory",
+      "files": [
+        "Lib.GaloisRep",
+        "Lib.GaloisRep.*"
+      ]
+    },
+    {
+      "id": "Lib.General",
+      "label": "Lib.General (background)",
+      "name": "Lib.General",
+      "group": "theory",
+      "files": [
+        "Lib.General",
+        "Lib.General.*"
+      ]
+    },
+    {
+      "id": "Lib.LocalGL",
+      "label": "Lib.LocalGL (background)",
+      "name": "Lib.LocalGL",
+      "group": "theory",
+      "files": [
+        "Lib.LocalGL",
+        "Lib.LocalGL.*"
+      ]
+    },
+    {
+      "id": "Lib.PadicComparison",
+      "label": "Lib.PadicComparison (background)",
+      "name": "Lib.PadicComparison",
+      "group": "theory",
+      "files": [
+        "Lib.PadicComparison",
+        "Lib.PadicComparison.*"
+      ]
+    },
+    {
+      "id": "Lib.PadicHodge",
+      "label": "Lib.PadicHodge (background)",
+      "name": "Lib.PadicHodge",
+      "group": "theory",
+      "files": [
+        "Lib.PadicHodge",
+        "Lib.PadicHodge.*"
+      ]
+    },
+    {
+      "id": "Lib.Shimura",
+      "label": "Lib.Shimura (background)",
+      "name": "Lib.Shimura",
+      "group": "theory",
+      "files": [
+        "Lib.Shimura",
+        "Lib.Shimura.*"
+      ]
+    },
+    {
+      "id": "Lib.SiegelWeil",
+      "label": "Lib.SiegelWeil (background)",
+      "name": "Lib.SiegelWeil",
+      "group": "theory",
+      "files": [
+        "Lib.SiegelWeil",
+        "Lib.SiegelWeil.*"
+      ]
+    },
+    {
+      "id": "Lib.Speed",
+      "label": "Lib.Speed (background)",
+      "name": "Lib.Speed",
+      "group": "theory",
+      "files": [
+        "Lib.Speed",
+        "Lib.Speed.*"
+      ]
+    },
+    {
+      "id": "Lib.Weil",
+      "label": "Lib.Weil (background)",
+      "name": "Lib.Weil",
+      "group": "theory",
+      "files": [
+        "Lib.Weil",
+        "Lib.Weil.*"
+      ]
+    },
+    {
+      "id": "Topic: Derivatives of theta functions",
+      "label": "Derivatives of theta functions",
+      "group": "topic",
+      "files": [
+        "New.* topic:Derivatives of theta functions"
+      ]
+    },
+    {
+      "id": "Topic: Lower bound: congruences",
+      "label": "Lower bound: congruences",
+      "group": "topic",
+      "files": [
+        "New.* topic:Lower bound: congruences"
+      ]
+    },
+    {
+      "id": "Topic: Lower bound: one lift",
+      "label": "Lower bound: one lift",
+      "group": "topic",
+      "files": [
+        "New.* topic:Lower bound: one lift"
+      ]
+    },
+    {
+      "id": "Topic: Lower bound: the determinant",
+      "label": "Lower bound: the determinant",
+      "group": "topic",
+      "files": [
+        "New.* topic:Lower bound: the determinant"
+      ]
+    },
+    {
+      "id": "Topic: Spanning: a second moment",
+      "label": "Spanning: a second moment",
+      "group": "topic",
+      "files": [
+        "New.* topic:Spanning: a second moment"
+      ]
+    },
+    {
+      "id": "Topic: Supplement",
+      "label": "Supplement",
+      "group": "topic",
+      "files": [
+        "New.* topic:Supplement"
+      ]
+    },
+    {
+      "id": "Topic: The theorem and its reduction",
+      "label": "The theorem and its reduction",
+      "group": "topic",
+      "files": [
+        "New.* topic:The theorem and its reduction"
+      ]
+    },
+    {
+      "id": "Topic: Upper bound: a composite lift",
+      "label": "Upper bound: a composite lift",
+      "group": "topic",
+      "files": [
+        "New.* topic:Upper bound: a composite lift"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "id": "Statements",
+      "note": "Where to start To trust the result, read `Statements.lean`, the five statements of `Main.lean` and the list of axioms that `#print axioms` gives."
+    },
+    {
+      "id": "Main",
+      "note": "Where to start To trust the result, read `Statements.lean`, the five statements of `Main.lean` and the list of axioms that `#print axioms` gives."
+    },
+    {
+      "id": "New.Main",
+      "note": "`Main.lean` derives them from `grh` (no Dirichlet L-function vanishes in re s > 1/2, the pole excepted), with the two lemmas of `New/Main`."
+    },
+    {
+      "id": "New.Reduction.Data.FieldsAndPlaces",
+      "note": "First read the files that fix the data: `New/Reduction/Data/FieldsAndPlaces`, `New/Reduction/Data/AdmissibleData` (a table near its top translates letters into names), `New/Reduction/Data/LevelAndTwists` and `New/Reduction/Data/Sizes`."
+    },
+    {
+      "id": "New.Reduction.Data.AdmissibleData",
+      "note": "First read the files that fix the data: `New/Reduction/Data/FieldsAndPlaces`, `New/Reduction/Data/AdmissibleData` (a table near its top translates letters into names), `New/Reduction/Data/LevelAndTwists` and `New/Reduction/Data/Sizes`."
+    },
+    {
+      "id": "New.Reduction.Data.LevelAndTwists",
+      "note": "First read the files that fix the data: `New/Reduction/Data/FieldsAndPlaces`, `New/Reduction/Data/AdmissibleData` (a table near its top translates letters into names), `New/Reduction/Data/LevelAndTwists` and `New/Reduction/Data/Sizes`."
+    },
+    {
+      "id": "New.Reduction.Data.Sizes",
+      "note": "First read the files that fix the data: `New/Reduction/Data/FieldsAndPlaces`, `New/Reduction/Data/AdmissibleData` (a table near its top translates letters into names), `New/Reduction/Data/LevelAndTwists` and `New/Reduction/Data/Sizes`."
+    },
+    {
+      "id": "New.Reduction.Lattices.Heights",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Reduction.Lattices.TwistedLattice",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Reduction.PrimeSums",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Reduction.IntegralTargetForms",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Reduction.ShortAndEnough",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Determinant.Twist.LongForms",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Reduction.MainInequality",
+      "note": "Then read `New/Reduction/Lattices/Heights` for heights, `New/Reduction/Lattices/TwistedLattice` for index and covolume, `New/Reduction/PrimeSums` and `New/Reduction/IntegralTargetForms` for the quantities compared, `New/Reduction/ShortAndEnough` for Theorems A and B (named below), `New/Determinant/Twist/LongForms` for Theorem C, and `New/Reduction/MainInequality`."
+    },
+    {
+      "id": "New.Reduction.OneSidedBound",
+      "note": "`New/Reduction/OneSidedBound` ends with `grh`."
+    },
+    {
+      "id": "New.UpperBound.Objects.LabelsAndIndexTypes",
+      "note": "`New/UpperBound/Objects/LabelsAndIndexTypes`, `New/UpperBound/Objects/Rows` (target forms), `New/UpperBound/Objects/Columns` (source forms, chain data, composite lift), `New/UpperBound/Objects/RowChain` (the chain Y₀ → Y_m) and `New/UpperBound/Objects/PoincareMap` define the main objects."
+    },
+    {
+      "id": "New.UpperBound.Objects.Rows",
+      "note": "`New/UpperBound/Objects/LabelsAndIndexTypes`, `New/UpperBound/Objects/Rows` (target forms), `New/UpperBound/Objects/Columns` (source forms, chain data, composite lift), `New/UpperBound/Objects/RowChain` (the chain Y₀ → Y_m) and `New/UpperBound/Objects/PoincareMap` define the main objects."
+    },
+    {
+      "id": "New.UpperBound.Objects.Columns",
+      "note": "`New/UpperBound/Objects/LabelsAndIndexTypes`, `New/UpperBound/Objects/Rows` (target forms), `New/UpperBound/Objects/Columns` (source forms, chain data, composite lift), `New/UpperBound/Objects/RowChain` (the chain Y₀ → Y_m) and `New/UpperBound/Objects/PoincareMap` define the main objects."
+    },
+    {
+      "id": "New.UpperBound.Objects.RowChain",
+      "note": "`New/UpperBound/Objects/LabelsAndIndexTypes`, `New/UpperBound/Objects/Rows` (target forms), `New/UpperBound/Objects/Columns` (source forms, chain data, composite lift), `New/UpperBound/Objects/RowChain` (the chain Y₀ → Y_m) and `New/UpperBound/Objects/PoincareMap` define the main objects."
+    },
+    {
+      "id": "New.UpperBound.Objects.PoincareMap",
+      "note": "`New/UpperBound/Objects/LabelsAndIndexTypes`, `New/UpperBound/Objects/Rows` (target forms), `New/UpperBound/Objects/Columns` (source forms, chain data, composite lift), `New/UpperBound/Objects/RowChain` (the chain Y₀ → Y_m) and `New/UpperBound/Objects/PoincareMap` define the main objects."
+    },
+    {
+      "id": "New.UpperBound.Size.PrimeMeasures",
+      "note": "Local prime sums, gains and exceptional primes are in `New/UpperBound/Size/PrimeMeasures`;"
+    },
+    {
+      "id": "New.UpperBound.Size.ShortColumns",
+      "note": "ramified source forms are in `New/UpperBound/Size/ShortColumns`."
+    },
+    {
+      "id": "New.Determinant.Chain.NormOfChain",
+      "note": "`New/Determinant/Chain/NormOfChain` defines the two determinants."
+    },
+    {
+      "id": "New.Determinant.Twist.FitTwists",
+      "note": "`New/Determinant/Twist/FitTwists` defines regular families of twists."
+    }
+  ]
+}

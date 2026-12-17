@@ -1,0 +1,27 @@
+# Builds the sample proof (examples/one-over-n) and publishes its bundle on this repository's
+# GitHub Pages: a test of the whole pipeline, and a live example.
+
+name: Sample map
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  map:
+    uses: ./.github/workflows/proof-map.yml
+    with:
+      description: descriptions/one-over-n.json
+      project-dir: examples/one-over-n
+      roots: OneOverN
+      extractor-ref: ${{ github.sha }}

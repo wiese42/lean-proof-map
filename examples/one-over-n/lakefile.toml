@@ -1,0 +1,10 @@
+name = "OneOverN"
+defaultTargets = ["OneOverN"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f6cd0673a49f02d6e4e9f2c5b05c5e9b1da792b1"
+
+[[lean_lib]]
+name = "OneOverN"

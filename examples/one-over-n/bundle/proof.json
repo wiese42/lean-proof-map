@@ -1,0 +1,78 @@
+{
+  "format": "lean-proof-map/1",
+  "id": "one-over-n",
+  "title": "1/n tends to 0",
+  "shortTitle": "1/n → 0",
+  "tagline": "A sample proof bundle: five lemmas and a two-chapter blueprint",
+  "source": {
+    "repo": "",
+    "commit": "",
+    "date": "2026-12-17",
+    "leanVersion": "4.37.0-rc2",
+    "extractedAt": "2026-12-17T16:22:57Z"
+  },
+  "mainTheorems": [
+    "OneOverN.tendsto_zero"
+  ],
+  "stats": {
+    "declarations": 6,
+    "dependencies": 9,
+    "mainProof": 6,
+    "parts": 2
+  },
+  "pages": [
+    {
+      "file": "argument.json",
+      "role": "argument",
+      "title": "1. The argument",
+      "welcome": {
+        "label": "Follow the argument",
+        "text": "The proof in the {parts} chapters of its blueprint."
+      },
+      "help": "the proof in the chapters of its blueprint. Each chapter leads to its items."
+    },
+    {
+      "file": "mainline.json",
+      "role": "mainline",
+      "title": "2. The main line",
+      "welcome": {
+        "label": "Follow the main line",
+        "text": "The results the proof of the main theorem passes through."
+      },
+      "help": "the results the proof of the main theorem passes through."
+    },
+    {
+      "file": "declarations.json.gz",
+      "role": "declarations",
+      "title": "3. All results and definitions",
+      "welcome": {
+        "label": "Browse all results",
+        "text": "Every theorem and definition, with what it uses."
+      },
+      "help": "every theorem and definition, with what it uses."
+    },
+    {
+      "file": "modules.json",
+      "role": "files",
+      "title": "Files and imports",
+      "menuGroup": "For Lean users: files",
+      "help": "the files and which file imports which."
+    }
+  ],
+  "dependencies": "deps.json.gz",
+  "aliases": {},
+  "moduleRoots": {
+    "OneOverN": {
+      "role": "project",
+      "label": "OneOverN (the sample)"
+    },
+    "Mathlib": {
+      "role": "dependency",
+      "label": "Mathlib"
+    }
+  },
+  "texts": {
+    "about": "A small sample: a Lean proof that the sequence 1/n tends to 0, in five lemmas, with a two-chapter blueprint. Put this folder on a web host (or open it as a local folder) to check that a bundle loads.",
+    "credits": "a sample written for Lean Proof Map"
+  }
+}

@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "meta": {
+  "title": "The argument",
+  "start": "main-results",
+  "expandAll": true,
+  "groups": {
+   "main": {
+    "label": "chapter with a main result"
+   },
+   "step": {
+    "label": "chapter of the argument"
+   },
+   "theory": {
+    "label": "background chapter (used, uses no other)"
+   }
+  },
+  "roots": [
+   "blueprint"
+  ],
+  "source": "Lean 4.37.0-rc2, 2026-12-17",
+  "note": "From the blueprint: 6 items in 2 chapters. X → Y means an item of X uses one of Y, by the blueprint's `\\uses`. Solid: a statement uses it; dashed: only proofs do. The Lean code confirms 9 of the 9 uses between formalized items.",
+  "tour": [
+   {
+    "id": "main-results",
+    "note": "The main results"
+   },
+   {
+    "id": "the-sequence",
+    "note": "Chapter 1: The sequence"
+   },
+   {
+    "id": "convergence",
+    "note": "Chapter 2: Convergence"
+   }
+  ],
+  "intro": "The proof as its blueprint lays it out: one node per chapter. Click a chapter to see its items."
+ },
+ "nodes": [
+  {
+   "id": "main-results",
+   "kind": "module",
+   "module": "blueprint.main-results",
+   "namespace": "",
+   "group": "main",
+   "label": "The main results",
+   "title": "The main results",
+   "doc": "# The main results\n\nThe chapters of the blueprint that no other chapter uses: the end points of the argument. The main theorems in Lean: `OneOverN.tendsto_zero`."
+  },
+  {
+   "id": "the-sequence",
+   "kind": "module",
+   "module": "blueprint.the-sequence",
+   "namespace": "",
+   "group": "theory",
+   "label": "The sequence",
+   "title": "Chapter 1: The sequence",
+   "doc": "# Chapter 1: The sequence\n\n3 items of the blueprint:\n\n- **Definition 1.1 (The sequence 1/n)**\n- **Lemma 1.2 (Non-negative terms)**\n- **Lemma 1.3 (Decreasing terms)**",
+   "links": [
+    {
+     "label": "The chapter's items",
+     "href": "#data=drill/the-sequence-results.json"
+    }
+   ]
+  },
+  {
+   "id": "convergence",
+   "kind": "module",
+   "module": "blueprint.convergence",
+   "namespace": "",
+   "group": "main",
+   "label": "Convergence",
+   "title": "Chapter 2: Convergence",
+   "doc": "# Chapter 2: Convergence\n\n3 items of the blueprint:\n\n- **Lemma 2.1 (Archimedes)**\n- **Lemma 2.2 (The tail)**\n- **Theorem 2.3 (1/n tends to 0)**",
+   "links": [
+    {
+     "label": "The chapter's items",
+     "href": "#data=drill/convergence-results.json"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "main-results",
+   "target": "convergence",
+   "type": "statement",
+   "order": 0
+  },
+  {
+   "source": "convergence",
+   "target": "the-sequence",
+   "type": "statement"
+  }
+ ]
+}

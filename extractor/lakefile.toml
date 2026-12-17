@@ -1,0 +1,8 @@
+# The extractor. Built with the Lean version of the project it reads (see scripts/extract.sh).
+name = "extractor"
+defaultTargets = ["extract"]
+
+[[lean_exe]]
+name = "extract"
+root = "Extract"
+supportInterpreter = true
