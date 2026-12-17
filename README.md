@@ -20,7 +20,7 @@ https://lean-proof-map.web.app/?source=https://wiese42.github.io/one-over-n-map/
 
 | proof | map | its description | the Lean project |
 |---|---|---|---|
-| The Riemann Hypothesis | [open the map](https://lean-proof-map.web.app/?proof=riemann-hypothesis) | [riemann-hypothesis.json](descriptions/riemann-hypothesis.json): 35 parts and a reading path, written by hand | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) |
+| The Riemann Hypothesis | [open the map](https://lean-proof-map.web.app/?proof=riemann-hypothesis) | [riemann-hypothesis.json](descriptions/riemann-hypothesis.json): 35 parts and a reading path, taken from the project's own notes | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) |
 | The Polynomial Freiman–Ruzsa conjecture | [open the map](https://lean-proof-map.web.app/?proof=pfr) | [pfr.json](descriptions/pfr.json): the argument map comes from the project's blueprint | [teorth/pfr](https://github.com/teorth/pfr) |
 | 1/n tends to 0 (the sample) | [open the map](https://lean-proof-map.web.app/?proof=one-over-n) | [one-over-n.json](descriptions/one-over-n.json): a two-chapter blueprint | [examples/one-over-n](examples/one-over-n) |
 
