@@ -8,9 +8,23 @@ the argument chapter by chapter. The map is shown by the viewer at
 This repository holds the part that reads a Lean project and writes a **proof bundle**: a folder
 of JSON files. The viewer can show a bundle from any website, or from a folder on your computer.
 
-- Live example: the sample proof "1/n tends to 0" in [examples/one-over-n](examples/one-over-n),
-  rebuilt by this repository's own workflow:
-  https://lean-proof-map.web.app/?source=https://wiese42.github.io/lean-proof-map-extractor/
+## Try it
+
+**A bundle from another website**, right now: the sample proof "1/n tends to 0"
+([examples/one-over-n](examples/one-over-n)), its bundle uploaded to a separate GitHub
+repository and served by GitHub Pages:
+
+https://lean-proof-map.web.app/?source=https://wiese42.github.io/one-over-n-map/
+
+**Maps of real proofs**, made with this repository:
+
+| proof | map | its description | the Lean project |
+|---|---|---|---|
+| The Riemann Hypothesis | [open the map](https://lean-proof-map.web.app/?proof=riemann-hypothesis) | [riemann-hypothesis.json](descriptions/riemann-hypothesis.json): 35 parts and a reading path, written by hand | [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis) |
+| The Polynomial Freiman–Ruzsa conjecture | [open the map](https://lean-proof-map.web.app/?proof=pfr) | [pfr.json](descriptions/pfr.json): the argument map comes from the project's blueprint | [teorth/pfr](https://github.com/teorth/pfr) |
+| 1/n tends to 0 (the sample) | [open the map](https://lean-proof-map.web.app/?proof=one-over-n) | [one-over-n.json](descriptions/one-over-n.json): a two-chapter blueprint | [examples/one-over-n](examples/one-over-n) |
+
+Compare a description with its map to see which setting does what.
 
 ## Publish a map of your project (GitHub)
 
@@ -26,6 +40,14 @@ Your project needs to build with `lake build`. Nothing needs to be installed on 
 
 From then on, the map is rebuilt with every push to `main`. The workflow runs on a temporary
 GitHub machine; it changes nothing in your repository and publishes only the bundle.
+
+### Or by hand
+
+Without a workflow: make the bundle on your computer (see "On your own computer" below), upload
+the bundle folder's contents to a public GitHub repository, and turn on GitHub Pages for it
+(Settings → Pages → Branch `main`, `/ (root)`). That is how the `one-over-n-map` example above
+was made. The step-by-step version is in [examples/one-over-n](examples/one-over-n/README.md).
+The map then doesn't update by itself when the proof changes.
 
 ## The proof description
 
