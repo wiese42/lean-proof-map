@@ -3,9 +3,10 @@
 
 name: Sample map
 
+# Started by hand (Actions -> Sample map -> Run workflow): GitHub Pages needs a public repository
+# on a free account. Once the repository is public, add `push: branches: [main]` to run it on
+# every push.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
