@@ -304,6 +304,21 @@ def pages(bp, decls, succ, main_theorems, lean_source, blueprint_url=None, decls
 
     luses, owner = lean_uses(items, decls, succ)
     formalized_in_project = {k for k, it in items.items() if any(owner.get(n) == k for n in it['lean'])}
+    reach_memo = {}
+
+    def lean_reach(key):
+        """Items whose declarations the Lean code of `key` uses, directly or through any other
+        declarations (also those of other items)."""
+        if key not in reach_memo:
+            seen = set()
+            todo = [n for n in items[key]['lean'] if owner.get(n) == key]
+            while todo:
+                for t in succ.get(todo.pop(), ()):
+                    if t not in seen:
+                        seen.add(t)
+                        todo.append(t)
+            reach_memo[key] = {owner[d] for d in seen if d in owner} - {key}
+        return reach_memo[key]
 
     # Chapters: arrows from blueprint \uses, a statement arrow if some statement use crosses.
     weight, etype = collections.Counter(), {}
@@ -344,8 +359,13 @@ def pages(bp, decls, succ, main_theorems, lean_source, blueprint_url=None, decls
             claimed = {u for u in it['uses'] if u in formalized_in_project}
             actual = luses.get(key, set())
             both, only_bp, only_lean = claimed & actual, claimed - actual, actual - claimed
+            via = {u for u in only_bp if u in lean_reach(key)}
+            only_bp -= via
             parts = [f'of the {len(claimed)} uses the blueprint lists (and Lean has), the Lean proof '
-                     f'confirms {len(both)}.' if claimed else 'the blueprint lists no uses that Lean has.']
+                     f'confirms {len(both) + len(via)}' + (f', {len(via)} of them through other items' if via else '')
+                     + '.' if claimed else 'the blueprint lists no uses that Lean has.']
+            if via:
+                parts.append('Used through other items: ' + ', '.join(sorted(map(name, via))) + '.')
             if only_bp:
                 parts.append('Listed, but not used by the Lean code: ' + ', '.join(sorted(map(name, only_bp))) + '.')
             if only_lean:
@@ -431,9 +451,12 @@ def pages(bp, decls, succ, main_theorems, lean_source, blueprint_url=None, decls
     claimed = sum(1 for k in formalized_in_project for u in items[k]['uses'] if u in formalized_in_project)
     confirmed = sum(1 for k in formalized_in_project for u in items[k]['uses']
                     if u in formalized_in_project and u in luses.get(k, set()))
+    indirect = sum(1 for k in formalized_in_project for u in items[k]['uses']
+                   if u in formalized_in_project and u not in luses.get(k, set()) and u in lean_reach(k))
     note = (f'From the blueprint: {len(items)} items in {len(chapters)} chapters. X → Y means an item of '
             f'X uses one of Y, by the blueprint\'s `\\uses`. Solid: a statement uses it; dashed: only '
-            f'proofs do. The Lean code confirms {confirmed} of the {claimed} uses between formalized items.')
+            f'proofs do. The Lean code confirms {confirmed + indirect} of the {claimed} uses between formalized items'
+            + (f', {indirect} of them through other items.' if indirect else '.'))
     if dropped:
         note += (f' {len(dropped)} arrows are left out because their two chapters use each other both ways: '
                  'only the direction with more uses is shown.')
@@ -445,7 +468,7 @@ def pages(bp, decls, succ, main_theorems, lean_source, blueprint_url=None, decls
     }, 'nodes': arg_nodes, 'edges': arg_edges}
     part_of_decl = {d: ch_node[chapter_of[k]] for d, k in owner.items()}
     stats = {'items': len(items), 'chapters': len(chapters), 'uses': sum(len(i['uses']) for i in items.values()),
-             'claimed': claimed, 'confirmed': confirmed}
+             'claimed': claimed, 'confirmed': confirmed, 'indirect': indirect}
     return argument, files, part_of_decl, stats
 
 

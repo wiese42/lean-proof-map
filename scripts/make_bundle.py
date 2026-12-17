@@ -109,7 +109,7 @@ def add_blueprint(desc, root, bp_path, decls_path, out_dir, arg_page, exact_meta
     with gzip.open(all_file, 'wt', encoding='utf-8') as f:
         json.dump(all_decls, f, ensure_ascii=False, separators=(',', ':'))
     print(f'blueprint: {st["items"]} items in {st["chapters"]} chapters, {st["uses"]} uses; '
-          f'Lean confirms {st["confirmed"]} of {st["claimed"]} between formalized items', file=sys.stderr)
+          f'Lean confirms {st["confirmed"] + st["indirect"]} of {st["claimed"]} between formalized items ({st["indirect"]} through other items)', file=sys.stderr)
     return st['chapters']
 
 
