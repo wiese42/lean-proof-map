@@ -27,7 +27,7 @@ on:
         type: string
         default: .
       extractor-ref:
-        description: The version of lean-proof-map-extractor to use (a branch, tag or commit)
+        description: The version of lean-proof-map to use (a branch, tag or commit)
         type: string
         default: main
 
@@ -44,7 +44,7 @@ jobs:
       - name: Check out the extractor
         uses: actions/checkout@v4
         with:
-          repository: wiese42/lean-proof-map-extractor
+          repository: wiese42/lean-proof-map
           ref: ${{ inputs.extractor-ref }}
           path: proof-map-extractor
 

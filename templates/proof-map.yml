@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   map:
-    uses: wiese42/lean-proof-map-extractor/.github/workflows/proof-map.yml@main
+    uses: wiese42/lean-proof-map/.github/workflows/proof-map.yml@main
     with:
       description: proof-map.json   # your project: the proof description
       project-dir: .                # your project: the folder with lakefile and lean-toolchain
