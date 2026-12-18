@@ -5,9 +5,10 @@ which theorem uses which, the main line of the proof, the files and imports, and
 project has a [blueprint](https://github.com/PatrickMassot/leanblueprint), the argument
 chapter by chapter, compared with what the Lean code actually uses.
 
-It is made for mathematicians who want to find their way through a large formalization
-without reading Lean code, and for authors who want to see how their blueprint and their
-Lean proof relate. It works for any Lean 4 project, with or without Mathlib.
+It lets you explore a Lean proof intuitively: start at the main theorem and expand step by
+step what it depends on. It is made for mathematicians who want to find their way through a
+large formalization without reading Lean code, and for authors who want to see how their
+blueprint and their Lean proof relate. It works for any Lean 4 project, with or without Mathlib.
 
 **Open it: https://lean-proof-map.web.app**, no installation needed.
 
