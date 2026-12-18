@@ -12,7 +12,7 @@ blueprint and their Lean proof relate. It works for any Lean 4 project, with or 
 
 **Open it: https://lean-proof-map.web.app**, no installation needed.
 
-![The argument of the Polynomial Freiman–Ruzsa conjecture, built from its blueprint](docs/images/2-pfr-argument.png)
+[![The argument of the Polynomial Freiman–Ruzsa conjecture, built from its blueprint](docs/images/2-pfr-argument.png)](https://lean-proof-map.web.app/?proof=pfr#data=argument.json)
 
 ## Try it
 
@@ -28,25 +28,27 @@ https://lean-proof-map.web.app/?source=https://wiese42.github.io/one-over-n-map/
 
 ## What you see
 
+Click a picture to open that view in the live map.
+
 **The argument.** One node per part of the proof, arrows for "uses". For PFR the parts are the
 blueprint's chapters (above); for the Riemann Hypothesis they come from the project's own notes:
 
-![The argument of the Riemann Hypothesis proof, "The main inequality" selected](docs/images/1-rh-argument.png)
+[![The argument of the Riemann Hypothesis proof, "The main inequality" selected](docs/images/1-rh-argument.png)](https://lean-proof-map.web.app/?proof=riemann-hypothesis#data=argument.json)
 
 **Blueprint and Lean compared.** Open a chapter to see its items and what they use. For each
 item the panel says which of the blueprint's uses the Lean proof confirms, and what Lean uses
 that the blueprint doesn't list:
 
-![A PFR blueprint lemma with its uses expanded, and the comparison with the Lean code](docs/images/3-pfr-item.png)
+[![A PFR blueprint lemma with its uses expanded, and the comparison with the Lean code](docs/images/3-pfr-item.png)](https://lean-proof-map.web.app/?proof=pfr#data=drill/entropic-ruzsa-calculus-results.json&start=bp:ruzsa-diff)
 
 **The main line.** The chain of results that most of the proof passes through, computed from
 the compiled proof. Each result shows how much of the proof depends on it:
 
-![The main line of the Riemann Hypothesis proof, star_inequality selected](docs/images/4-rh-mainline.png)
+[![The main line of the Riemann Hypothesis proof, star_inequality selected](docs/images/4-rh-mainline.png)](https://lean-proof-map.web.app/?proof=riemann-hypothesis#data=mainline.json)
 
 **Files and imports.** How the project's files depend on each other, grouped by folder:
 
-![The files and imports of the Riemann Hypothesis project](docs/images/5-rh-files.png)
+[![The files and imports of the Riemann Hypothesis project](docs/images/5-rh-files.png)](https://lean-proof-map.web.app/?proof=riemann-hypothesis#data=modules.json)
 
 Also: every result and definition with its statement and documentation, search, "what uses
 this", reading paths, and marking what you have understood (kept in your browser).
