@@ -1,9 +1,13 @@
 # Lean Proof Map
 
-**Lean Proof Map** shows the structure of a Lean 4 proof as an interactive map: which
-theorem uses which, the main line of the proof, the files and imports, and, if the project
-has a [blueprint](https://github.com/PatrickMassot/leanblueprint), the argument chapter by
-chapter, compared with what the Lean code actually uses.
+**Lean Proof Map** visualizes a formalized Lean 4 proof as an interactive dependency graph:
+which theorem uses which, the main line of the proof, the files and imports, and, if the
+project has a [blueprint](https://github.com/PatrickMassot/leanblueprint), the argument
+chapter by chapter, compared with what the Lean code actually uses.
+
+It is made for mathematicians who want to find their way through a large formalization
+without reading Lean code, and for authors who want to see how their blueprint and their
+Lean proof relate. It works for any Lean 4 project, with or without Mathlib.
 
 **Open it: https://lean-proof-map.web.app**, no installation needed.
 
@@ -135,6 +139,14 @@ and refused otherwise. Nothing else is changed or deleted.
 | `descriptions/` | example proof descriptions |
 | `examples/one-over-n/` | a sample Lean project with a two-chapter blueprint, and its map data |
 | `docs/` | the map data format, the graph schema, and the screenshots |
+
+## Related tools
+
+Lean Proof Map works alongside [LeanBlueprint](https://github.com/PatrickMassot/leanblueprint),
+which writes a proof's informal outline and its dependency graph from LaTeX, and
+[doc-gen4](https://github.com/leanprover/doc-gen4), which makes reference documentation for
+Lean projects. Lean Proof Map reads the compiled proof itself, so its map shows what the Lean
+code really uses, and it can compare that with the blueprint.
 
 ## About
 
